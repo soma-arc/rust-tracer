@@ -1,0 +1,20 @@
+use std::fs::File;
+use std::io::{BufWriter, Write};
+
+fn main() {
+    let nx = 200;
+    let ny = 100;
+    let file = File::create("image.ppm").expect("Failed to create a file");
+    let mut writer = BufWriter::new(file);
+
+    writeln!(writer, "P3\n{} {}\n255", nx, ny).expect("Failed to write a line");
+    for j in (0..ny).rev() {
+        for i in 0..nx {
+            let r = i as f32 / nx as f32;
+            let g = j as f32 / nx as f32;
+            let b = 0.2;
+            writeln!(writer, "{} {} {}", (255.99 * r) as u32, (255.99 * g) as u32, (255.99 * b) as u32).expect("Failed to write a line");
+        }
+
+    }
+}
