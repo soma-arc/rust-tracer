@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "rust-tracer"
+name = "rust_tracer"
 version = "0.1.0"
